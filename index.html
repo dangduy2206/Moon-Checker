@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1017"><title>Nguyệt — Đài quan sát Mặt Trăng</title>
+<link rel="stylesheet" href="observatory.css"><link rel="icon" href="assets/nguyet.ico">
+</head>
+<body><header><div class="shell bar"><a class="brand" href="./index.html"><i class="logo" aria-hidden="true"></i>Nguyệt<span>.</span></a><div class="tools"><span class="live"><i></i> Đồng hồ trực tiếp</span><time id="clock"></time><button id="expand" title="Toàn màn hình" aria-label="Toàn màn hình">⛶</button></div></div></header>
+<main class="shell">
+<div class="heading"><div><div class="eyebrow"><i></i> Đài quan sát Mặt Trăng</div><h1 id="title">Mặt Trăng hôm nay</h1></div><button id="pick" class="datebtn"><span aria-hidden="true">▦</span><span id="date"></span><span aria-hidden="true">⌄</span></button></div>
+<section class="hero" aria-label="Quan sát Mặt Trăng"><canvas id="stars" aria-hidden="true"></canvas>
+<div class="phasecopy"><div class="micro mint">PHA HIỆN TẠI</div><h2 id="phase"></h2><p id="description"></p>
+<div class="stats"><div><small>Độ chiếu sáng</small><strong id="lit"></strong></div><div><small>Tuổi trăng</small><strong id="age"></strong></div></div></div>
+<figure><button class="scope explore-trigger" id="openAtlas" aria-label="Khám phá bề mặt Mặt Trăng" aria-haspopup="dialog"><div class="orbit"></div><span class="north">N</span><canvas id="disc" width="480" height="480" role="img" aria-label="Hình mô phỏng Mặt Trăng"></canvas><img id="photo" hidden alt="Mặt Trăng theo giờ từ mô phỏng NASA SVS"></button><figcaption id="credit"></figcaption><button class="explore-link" id="atlasLink" aria-haspopup="dialog">Khám phá bề mặt ↗</button></figure></section>
+<section class="lower"><article class="daycard"><div class="micro mint"><i class="spark">✧</i> SỰ KIỆN TRONG NGÀY</div><div id="todayEvents"></div></article>
+<article class="agenda"><div class="agendaHead"><h2>Lịch trăng sắp tới</h2><button id="calendar">Xem lịch <span aria-hidden="true">▦</span></button></div><div id="upcoming"></div></article></section>
+<footer><span class="footbrand">☾ &nbsp; Nguyệt</span><span id="zone"></span><a href="https://svs.gsfc.nasa.gov/gallery/moonphase/" target="_blank" rel="noreferrer">Nguồn ảnh NASA SVS ↗</a></footer></main>
+<dialog id="almanac"><div class="agendaHead"><h2>Lịch Mặt Trăng</h2><button id="close" aria-label="Đóng lịch">×</button></div><label for="chosen">Ngày quan sát</label><input type="date" id="chosen"><div id="monthlist"></div><div class="dialogActions"><button id="reset">Về hôm nay</button><button id="apply">Xem ngày này</button></div></dialog>
+<dialog id="atlas" aria-labelledby="atlasTitle">
+  <div class="agendaHead"><h2 id="atlasTitle">Khám phá Mặt Trăng</h2><button id="atlasClose" aria-label="Đóng bản đồ">×</button></div>
+  <p id="atlasHelp">Kéo để xoay, cuộn để thu phóng. Chạm vào điểm đánh dấu để xem địa danh.</p>
+  <canvas id="globe" width="540" height="540" tabindex="0" aria-label="Bản đồ Mặt Trăng. Dùng phím mũi tên để xoay, cộng và trừ để thu phóng." aria-describedby="atlasHelp"></canvas>
+  <div class="atlasControls"><button id="zoomOut" aria-label="Thu nhỏ">−</button><output id="zoomValue">1×</output><button id="zoomIn" aria-label="Phóng to">+</button><button id="atlasHome">Góc ban đầu</button></div>
+  <label for="landmark">Địa danh</label><select id="landmark"><option value="">Chọn một địa danh</option></select>
+  <p id="atlasInfo" aria-live="polite"></p>
+  <a class="mapSource" href="https://svs.gsfc.nasa.gov/4720/" target="_blank" rel="noreferrer">Bản đồ bề mặt · NASA SVS ↗</a>
+</dialog>
+<script src="assets/ephemeris.js"></script><script src="observatory.js"></script><script src="assets/explorer.js"></script></body></html>
+
